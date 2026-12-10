@@ -23,18 +23,6 @@ It has two parts:
 
 The payoff is direct: another agent — especially a model from another company — sees things differently, and catches what the main agent misses even after checking its own work repeatedly.
 
-## Why hand work to a second agent
-
-When an agent checks its own work, the problems it missed while writing are the ones it tends to miss again. A second agent, especially a model from another company, comes at it from a different angle and is more likely to catch them.
-
-That is how the author uses it: **Claude as the main agent, DeepSeek as the helper**. Here are three real examples; the helper's findings were each checked by the main agent before being used:
-
-| Task | The main agent alone | With the helper |
-|---|---|---|
-| Review a change to a sync script | Wrote the change and its tests, and released it | Found 4 defects, all real. In one, an item that came back empty was treated as final and dropped, with no time left to retry it. Cost 2.29 CNY (about 0.34 USD) |
-| Check the main agent's own rules file | Read it twice that day and found 3 problems | Found 13 problems, all real, including two top-priority rules that contradicted other rules in the same file. Cost 1.17 CNY (about 0.18 USD) |
-| Look for holes in this tool's sandbox cleanup before release | Wrote the cleanup and its tests | Found 3 holes, all reproduced by the main agent. In one, the helper could make a folder read-only, so the cleanup stopped halfway and left links pointing outside the task folder. Cost 3.36 CNY (about 0.50 USD) |
-
 ## Installation
 
 Any agent that can read files and run commands can be the main agent. To install, send this line to your coding agent:
@@ -59,6 +47,18 @@ It checks your system, installs the skill, writes the configuration, and asks yo
 - **A web chat**: any model in a browser or app; paste the task in and paste the result back. No sandbox is needed, since the chat model cannot touch your files.
 
 > The sandbox is macOS-only for now. On Linux you can use the web chat option; Windows is not supported yet.
+
+## Why hand work to a second agent
+
+When an agent checks its own work, the problems it missed while writing are the ones it tends to miss again. A second agent, especially a model from another company, comes at it from a different angle and is more likely to catch them.
+
+That is how the author uses it: **Claude as the main agent, DeepSeek as the helper**. Here are three real examples; the helper's findings were each checked by the main agent before being used:
+
+| Task | The main agent alone | With the helper |
+|---|---|---|
+| Review a change to a sync script | Wrote the change and its tests, and released it | Found 4 defects, all real. In one, an item that came back empty was treated as final and dropped, with no time left to retry it. Cost 2.29 CNY (about 0.34 USD) |
+| Check the main agent's own rules file | Read it twice that day and found 3 problems | Found 13 problems, all real, including two top-priority rules that contradicted other rules in the same file. Cost 1.17 CNY (about 0.18 USD) |
+| Look for holes in this tool's sandbox cleanup before release | Wrote the cleanup and its tests | Found 3 holes, all reproduced by the main agent. In one, the helper could make a folder read-only, so the cleanup stopped halfway and left links pointing outside the task folder. Cost 3.36 CNY (about 0.50 USD) |
 
 ## Usage
 
