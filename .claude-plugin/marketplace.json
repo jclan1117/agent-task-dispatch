@@ -1,0 +1,16 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-marketplace.json",
+  "name": "agent-task-dispatch",
+  "description": "Let your AI coding agent hand tasks to another agent for more accurate results.",
+  "owner": {
+    "name": "jclan1117"
+  },
+  "plugins": [
+    {
+      "name": "agent-task-dispatch",
+      "description": "Let your AI coding agent hand tasks to another agent for more accurate results.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

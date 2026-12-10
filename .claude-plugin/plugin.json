@@ -1,0 +1,11 @@
+{
+  "name": "agent-task-dispatch",
+  "version": "0.0.1",
+  "description": "Let your AI coding agent hand tasks to another agent for more accurate results.",
+  "license": "MIT",
+  "author": {
+    "name": "jclan1117",
+    "url": "https://github.com/jclan1117"
+  },
+  "repository": "https://github.com/jclan1117/agent-task-dispatch"
+}

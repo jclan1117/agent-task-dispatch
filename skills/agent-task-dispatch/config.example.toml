@@ -1,0 +1,91 @@
+# agent-task-dispatch settings. Copy to ~/.config/agent-task-dispatch/config.toml and edit.
+# Every setting is optional; the values shown are the defaults.
+
+# Language of everything the tool prints or writes: "en" or "zh".
+language = "en"
+
+# Time zone for timestamps, e.g. "Europe/London". Empty: the system's time zone.
+timezone = ""
+
+# Where task workspaces live. Each task gets <workspace_root>/<task>/;
+# run logs go to <workspace_root>/_control/runs/.
+workspace_root = "~/agent-task-dispatch"
+
+# Helper used by `new` when --adapter is not given. No default: the install step asks the user
+# and writes it here. `dispatch.py detect` lists the helpers on this machine.
+# default_adapter = ""
+
+# Whether your agent asks you before each task. Turn it off and set an amount to let the agent
+# dispatch on its own when it expects a task to cost less than that (in the default helper's currency).
+ask_before_dispatch = true
+dispatch_without_asking_below = 0
+
+# Ledger of accepted and rejected tasks (Markdown table). Empty: <workspace_root>/_control/ledger.md
+ledger = ""
+# How the board links to the ledger, e.g. an Obsidian wikilink "[[Notes/ledger]]". Empty: the path.
+ledger_link = ""
+# The board: running, queued and waiting tasks, and this week's spending. Empty: <workspace_root>/board.md
+board = ""
+
+# Material packs: one JSON rule per project saying what to copy into a workspace and what to leave out.
+# Empty: <workspace_root>/_control/packs
+packs_dir = ""
+# Pack rules name a "source" folder relative to this. Empty: your home folder.
+pack_source_root = ""
+
+# Words that must never reach the helper, one per line (names, account numbers, ...).
+# Optional: without the file, only the built-in secret and path checks run.
+sensitive_words = "~/.config/agent-task-dispatch/sensitive.txt"
+# Files whose contents are secrets (plain text), and JSON files whose string values are secrets.
+# A workspace file containing any of them is blocked. Adapter keys are added automatically.
+secret_files = []
+secret_json_files = []
+# A workspace path containing any of these is blocked. ".env", "credentials" and "api_keys" are always on.
+sensitive_path_parts = []
+# Folders the helper must not read, on top of what the macOS sandbox already closes (your home folder,
+# other users' folders, temporary folders, external drives). Add private folders outside your home
+# folder as absolute paths. A name without a slash is a folder in your home folder: these stay closed
+# even inside a folder opened by [sandbox] read_allow below.
+deny_read = []
+
+[sandbox]
+# Folders in your home folder the helper may read: only where a program it runs is installed, if the
+# self-test shows the helper cannot start without it. Folders on PATH are already open.
+read_allow = []
+# The two switches, for every task instead of one at a time. Off unless you have said "always".
+# always_deps: the helper may download packages from PyPI and npm.
+always_deps = false
+# always_public: the helper may reach any website over HTTPS.
+always_public = false
+
+[writing_standard]
+# The writing rules copied into each workspace. Empty: the bundled references/writing-standard.md.
+file = ""
+# Take only this section of the file (up to the next heading of the same level), e.g. "## Writing".
+heading = ""
+
+[budget]
+# Weekly budget shown on the board, in the currency below. 0: not shown. Display only; it does not stop any run.
+weekly = 0
+# Empty: the default adapter's currency.
+currency = ""
+
+[budget.weekly_override]
+# One-off budgets for a given week, keyed by that week's Monday:
+# "2026-11-30" = 50
+
+# Your own adapters go in ~/.config/agent-task-dispatch/adapters/<name>.py (see references/adapters.md).
+# Their settings go in an [adapters.<name>] table like the ones below.
+
+[adapters.deepseek]
+# DEEPSEEK_API_KEY in the environment wins; otherwise this file (plain text, or JSON with api_key_field).
+api_key_file = "~/.config/agent-task-dispatch/deepseek_key"
+api_key_field = ""
+# Empty: inside the macOS DeepSeek Harness app, else `dsh` on PATH.
+dsh = ""
+
+[adapters.claude]
+# Long-lived token from `claude setup-token`. Keep the file readable by you only (chmod 600).
+token_file = "~/.config/agent-task-dispatch/claude_token"
+# Path to the claude binary. Empty: found on PATH.
+bin = ""
