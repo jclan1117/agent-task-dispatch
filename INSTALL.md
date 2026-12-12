@@ -24,6 +24,8 @@ Use the first row that applies to you; if you are not sure whether you support A
 
 Then find the installed folder, the one that holds `SKILL.md`, `config.example.toml` and `scripts/`:
 
+The `npx skills add jclan1117/agent-task-dispatch` command installs the skill files only. It does not create the `dispatch` configuration or set up a helper. Continue with the steps below to finish setup.
+
 - Claude Code plugin: `~/.claude/plugins/cache/agent-task-dispatch/agent-task-dispatch/<version>/skills/agent-task-dispatch/`.
 - `npx skills add`: the command prints it, for example `~/.agents/skills/agent-task-dispatch`.
 - Manual: where you copied it.

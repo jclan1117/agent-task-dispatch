@@ -33,6 +33,8 @@ Install agent-task-dispatch by following https://github.com/jclan1117/agent-task
 
 It checks your system, installs the skill, writes the configuration, and asks you to pick one of three helper options (see below). Python 3.11 or later and Git are required.
 
+The `npx skills add jclan1117/agent-task-dispatch` command installs the skill files only. It does not create the `dispatch` configuration or set up a helper. After running it, follow [INSTALL.md](INSTALL.md) to finish setup, including choosing a helper, running the self-test, and setting up the queue where supported.
+
 | Option | What you need | Cost | Sandbox |
 |---|---|---|---|
 | **An agent running another company's model** (recommended) | Another agent with a command-line tool (see the list below). The author runs Claude as the main agent and DeepSeek as the helper | That company's charges, or part of your subscription | Yes (macOS) |

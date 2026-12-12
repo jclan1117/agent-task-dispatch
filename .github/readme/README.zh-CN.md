@@ -33,6 +33,8 @@ agent-task-dispatch 是一套让 AI 编程 agent「外包」的做法和工具�
 
 它会检查你的系统、装好 skill、写好配置文件，再让你从三种副 agent 里选一种。需要 Python 3.11 及以上和 Git。
 
+`npx skills add jclan1117/agent-task-dispatch` 命令只安装 skill 文件，不会创建 `dispatch` 配置或设置副 agent。运行后请继续按[安装指南](../../INSTALL.md)完成配置、选择并设置副 agent、自检，以及适用时的队列设置。
+
 | 选项 | 怎么准备 | 费用 | 沙箱 |
 |---|---|---|---|
 | **用另一家模型的 agent**（推荐） | 另一个有命令行工具的 agent（见下方列表）。作者就是主 Claude + 副 DeepSeek | 那一家的费用，或占订阅额度 | 有（macOS） |
